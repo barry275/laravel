@@ -1,0 +1,8 @@
+Le déploiement, c'est la phase où l'application passe du poste de développement à un environnement accessible aux utilisateurs finaux (serveur de production, cloud, etc.). Elle comprend généralement :
+
+Build : compilation du backend Spring Boot (fichier .jar) et du frontend Angular (fichiers statiques via ng build --prod).
+Conteneurisation (optionnelle mais recommandée) : Docker pour packager chaque service (backend, frontend, base de données) de façon isolée et reproductible.
+Hébergement : choix d'un serveur (VPS, cloud comme AWS/Azure/GCP, ou solutions plus simples comme Render/Railway) pour héberger le backend et la base de données, et un service statique (Netlify, Vercel, Nginx) pour le frontend.
+Configuration : variables d'environnement (URL API, secrets, connexions DB), CORS entre Angular et Spring Boot, certificats HTTPS.
+Base de données : migration du schéma en production (souvent avec Flyway ou Liquibase si utilisé).
+Monitoring et maintenance : logs, sauvegardes, mises à jour.
